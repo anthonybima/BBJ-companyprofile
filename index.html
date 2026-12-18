@@ -29,6 +29,16 @@ html{scroll-behavior:smooth;scroll-padding-top:52px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
 .art:has(img){width:min(760px,94%)!important;aspect-ratio:16/10!important;background:transparent}.art img,.slide.dk .art img{width:100%!important;height:100%!important;max-height:none!important;object-fit:contain;border-radius:20px;margin:0}
 .lines{row-gap:0!important}.ln{display:grid!important;grid-row:span 7;grid-template-rows:subgrid;row-gap:8px;justify-items:center!important;align-items:start!important;padding-bottom:48px!important}.ln .lg{align-self:center}
+.mbtn{display:none;margin-left:auto;width:40px;height:40px;border:0;border-radius:12px;background:transparent;color:#1d1d1f;cursor:pointer;align-items:center;justify-content:center}
+.mbtn:active{background:rgba(0,0,0,.06)}.mbtn path{transition:transform .3s ease;transform-origin:12px 12px}
+.mbtn[aria-expanded=true] .l1{transform:translateY(4px) rotate(45deg)}.mbtn[aria-expanded=true] .l2{transform:translateY(-4px) rotate(-45deg)}
+.mdash{position:absolute;left:0;right:0;top:100%;background:rgba(251,251,253,.96);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(0,0,0,.08);box-shadow:0 18px 40px rgba(0,0,0,.08);padding:14px 16px 18px;animation:mdIn .28s ease}
+@keyframes mdIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:520px;margin:0 auto}
+.mgrid a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:86px;padding:12px 6px;border-radius:18px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.07);color:#1d1d1f;text-decoration:none;font-size:13px;font-weight:600;text-align:center;transition:transform .15s,background .2s}
+.mgrid a svg{width:26px;height:26px;color:var(--acc)}.mgrid a:active{transform:scale(.96);background:#f1f2f5}
+@media(max-width:860px){.mbtn{display:inline-flex}header .lang{margin-left:4px}}
+@media(min-width:861px){.mdash{display:none!important}}
 </style>
 </head>
 <body data-layout="classic">
@@ -49,8 +59,9 @@ nav a:hover{opacity:1}
 <header><div class="wrap">
  <a class="logo" href="#top">Bima Bearindo Jaya</a>
  <nav aria-label="Menu"><a href="#products" data-i="n1">Produk</a><a href="#brands" data-i="n3">Merek</a><a href="#network" data-i="n4">Jaringan</a><a href="#makes" data-i="n5">Kendaraan</a><a href="#shops" data-i="n6">Toko Online</a><a href="#contact" data-i="n7">Kontak</a></nav>
+  <button class="mbtn" id="mbtn" aria-label="Menu" aria-expanded="false" aria-controls="mdash"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path class="l1" d="M4 8h16"/><path class="l2" d="M4 16h16"/></svg></button>
   <div class="lay lang" role="group" aria-label="Bahasa / Language"><button data-lang="id" aria-pressed="true">ID</button><button data-lang="en" aria-pressed="false">EN</button></div>
-</div></header>
+</div><div class="mdash" id="mdash" hidden><div class="mgrid"><a href="#products"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7l8-4 8 4v10l-8 4-8-4z"/><path d="M4 7l8 4 8-4M12 11v10"/></svg><span data-i="n1">Produk</span></a><a href="#brands"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg><span data-i="n3">Merek</span></a><a href="#network"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8 16.5l8-9M8.5 18h7"/></svg><span data-i="n4">Jaringan</span></a><a href="#makes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15l2-5.5A2 2 0 0 1 6.9 8h10.2a2 2 0 0 1 1.9 1.5L21 15v3h-2.5M5.5 18H3v-3h18"/><circle cx="7.5" cy="17.5" r="1.8"/><circle cx="16.5" cy="17.5" r="1.8"/></svg><span data-i="n5">Kendaraan</span></a><a href="#shops"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span data-i="n6">Toko Online</span></a><a href="#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/></svg><span data-i="n7">Kontak</span></a></div></div></header>
 
 <main id="top">
 
@@ -469,5 +480,11 @@ try{const lg=localStorage.getItem('bima-lang');if(lg==='en'){LANG='en';render()}
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('msg').value);$('copied').textContent=L(UI.copied)}catch(e){$('msg').select();$('copied').textContent=L(UI.sel)}};
 }
 </script>
+<script>(()=>{const b=document.getElementById('mbtn'),p=document.getElementById('mdash');if(!b)return;
+const set=o=>{p.hidden=!o;b.setAttribute('aria-expanded',o)};
+b.addEventListener('click',e=>{e.stopPropagation();set(p.hidden)});
+p.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
+document.addEventListener('click',e=>{if(!p.hidden&&!p.contains(e.target))set(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});})();</script>
 </body>
 </html>
