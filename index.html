@@ -67,7 +67,7 @@ nav a:hover{opacity:1}
 
 <style>
 .hero{padding:0;position:relative}
-.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.slides{display:flex;overflow:hidden;scrollbar-width:none;touch-action:pan-y}.slides>.slide{transition:transform .75s cubic-bezier(.65,0,.35,1)!important;will-change:transform}.slides>.slide.nt{transition:none!important}
 .slides::-webkit-scrollbar{display:none}
 .slide:not(.dk) .art{background:var(--soft)}.slide:not(.dk) .art img{mix-blend-mode:multiply}.ssub{list-style:none;margin:18px auto 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:640px}.ssub li{font-size:13px;padding:6px 12px;border-radius:980px;background:#fff;color:#3a3a40;cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.06);transition:background .25s,color .25s}.ssub li:hover{background:var(--acc);color:#fff}.dk .ssub li{background:rgba(255,255,255,.12);color:#f5f5f7}@media(max-width:700px){.ssub li{font-size:11.5px;padding:4px 9px}}
 .slide{flex:0 0 100%;scroll-snap-align:start;text-align:center;padding:56px 22px 92px;background:var(--soft);overflow:hidden}
@@ -436,20 +436,25 @@ if($('sec'))$('sec').innerHTML=SECT.map(([svg,t,d,tags])=>`<article class="rv in
  $('blogos').innerHTML=SALES.filter(b=>LOGOS[b]).map(b=>`<button class="rv in" data-ask="${L(UI.brand)}${esc(b)}" aria-label="${esc(b)}"><img src="${LOGOS[b]}" alt="${esc(b)}"></button>`).join('');
  $('mk').innerHTML=MAKES.map(([m])=>`<button class="rv in" data-ask="${L(UI.for)}${esc(m)}"><span class="cl">${CARLOGO[m]?`<img src="${CARLOGO[m]}" alt="">`:`<span class="wmk">${esc(m)}</span>`}</span><b>${esc(m)}</b></button>`).join('');
  $('mp').innerHTML=MP.map(([n,c,s,u])=>u?`<a href="${u}" target="_blank" rel="noopener"><span class="wm" style="color:${c}">${n}</span><small>${s}</small><em>${L(UI.visit)}</em></a>`:`<div><span class="wm" style="color:${c}">${n}</span><small>${s}</small></div>`).join('');
- $('slides').innerHTML=SL.map((s,i)=>`<div class="slide${s.dk?' dk':''}${i===cur?' on':''}" role="group" aria-roledescription="slide" aria-label="${i+1}${L(UI.of)}${SL.length}"><p class="ey">${L(s.ey)}</p>${s.h1?`<h1>${L(s.t)}</h1>`:`<h2>${L(s.t)}</h2>`}<p>${L(s.d)}</p><div class="acts"><button class="pill" data-ask="${esc(L(s.ey))}">${L(UI.ask)}</button><a class="more" href="#products">${L(UI.see)}</a></div>${(SSUB(s.k)||[]).length?`<ul class="ssub">${SSUB(s.k).map(x=>`<li data-ask="${esc(L(s.ey)+' - '+L(x))}">${L(x)}</li>`).join('')}</ul>`:''}<div class="art">${HPHOTO[s.k]?`<img src="${HPHOTO[s.k]}" alt="${esc(L(s.ey))}">`:ART[s.k]}</div><div class="bchip"><span>${L(UI.trust)}</span>${s.b.map(b=>LOGOS[b]?`<i><img src="${LOGOS[b]}" alt="${esc(b)}"></i>`:`<b>${b}</b>`).join('')}</div></div>`).join('');
+ $('slides').innerHTML=SL.map((s,i)=>`<div class="slide${s.dk?' dk':''}${i===cur?' on':''}" role="group" aria-roledescription="slide" aria-label="${i+1}${L(UI.of)}${SL.length}"><p class="ey">${L(s.ey)}</p>${s.h1?`<h1>${L(s.t)}</h1>`:`<h2>${L(s.t)}</h2>`}<p>${L(s.d)}</p><div class="acts"><button class="pill" data-ask="${esc(L(s.ey))}">${L(UI.ask)}</button><a class="more" href="#products">${L(UI.see)}</a></div>${(SSUB(s.k)||[]).length?`<ul class="ssub">${SSUB(s.k).map(x=>`<li data-ask="${esc(L(s.ey)+' - '+L(x))}">${L(x)}</li>`).join('')}</ul>`:''}<div class="art">${HPHOTO[s.k]?`<img src="${HPHOTO[s.k]}" alt="${esc(L(s.ey))}">`:ART[s.k]}</div><div class="bchip"><span>${L(UI.trust)}</span>${s.b.map(b=>LOGOS[b]?`<i><img src="${LOGOS[b]}" alt="${esc(b)}"></i>`:`<b>${b}</b>`).join('')}</div></div>`).join('');{const c=$('slides').firstElementChild.cloneNode(true);c.setAttribute('aria-hidden','true');c.classList.add('clone');$('slides').appendChild(c);}window.__place&&window.__place(false);
  const ta=$('msg');ta.value=ta.value.replace(/^(Halo|Hello) Bima Bearindo Jaya, [^\n]*/,L(UI.msg));syncWA();
  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===LANG));
 }
 $('dots').innerHTML=SL.map((s,i)=>`<button aria-label="Slide ${i+1}" data-dot="${i}"></button>`).join('');
 let cur=0,timer;const sl=$('slides');
 render();
-const goSlide=i=>{cur=(i+SL.length)%SL.length;sl.scrollTo({left:cur*sl.clientWidth,behavior:RM?'auto':'smooth'})};
-const mark=()=>{cur=Math.round(sl.scrollLeft/sl.clientWidth);[...$('dots').children].forEach((d,i)=>d.setAttribute('aria-current',i===cur));[...sl.children].forEach((s,i)=>s.classList.toggle('on',i===cur))};
-sl.addEventListener('scroll',()=>requestAnimationFrame(mark));mark();
+const N=SL.length;
+const place=(anim=true)=>{[...sl.children].forEach(c=>{c.classList.toggle('nt',!anim);c.style.transform=`translateX(${-cur*100}%)`});if(!anim)void sl.offsetWidth;mark()};
+const mark=()=>{const k=cur%N;[...$('dots').children].forEach((d,i)=>d.setAttribute('aria-current',i===k));[...sl.children].forEach((s,i)=>s.classList.toggle('on',i===cur||(cur===N&&i===0)))};
+window.__place=place;
+const goSlide=i=>{if(cur===N){cur=0;place(false)}cur=i<0?N-1:Math.min(i,N);place(true);if(cur===N)setTimeout(()=>{if(cur===N){cur=0;place(false)}},760)};
+place(false);
 $('prev').onclick=()=>{goSlide(cur-1);auto()};$('next').onclick=()=>{goSlide(cur+1);auto()};
-$('dots').onclick=e=>{const d=e.target.dataset.dot;if(d!=null)goSlide(+d)};
-sl.addEventListener('keydown',e=>{if(e.key==='ArrowRight')goSlide(cur+1);if(e.key==='ArrowLeft')goSlide(cur-1)});
-const auto=()=>{clearInterval(timer);if(!RM)timer=setInterval(()=>goSlide(cur+1),3000)};
+$('dots').onclick=e=>{const d=e.target.dataset.dot;if(d!=null){goSlide(+d);auto()}};
+sl.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){goSlide(cur+1);auto()}if(e.key==='ArrowLeft'){goSlide(cur-1);auto()}});
+let tx=null;sl.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+sl.addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>40){goSlide(cur+(dx<0?1:-1));auto()}},{passive:true});
+const auto=()=>{clearInterval(timer);timer=setInterval(()=>{if(!document.hidden)goSlide(cur+1)},3000)};
 auto();
 
 // map
